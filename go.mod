@@ -16,5 +16,5 @@ require (
 	github.com/precice/openfoam-adapter v1.4.0 // indirect
 	github.com/precice/preeco-orga v0.0.0-20261115133759-9b247bd05a47 // indirect
 	github.com/precice/su2-adapter v0.0.0-20260718101756-fde3106dab59 // indirect
-	github.com/precice/tutorials v202104.1.2-0.20261127172550-7a73e1df0b59+incompatible // indirect
+	github.com/precice/tutorials v202104.1.2-0.20261130161129-2a0d6c63f5af+incompatible // indirect
 )
