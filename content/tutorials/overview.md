@@ -78,6 +78,7 @@ In the following cases, you can explore different aspects of preCICE:
 - Perpendicular flap collection
   - [Basic variant](tutorials-perpendicular-flap.html) (as in "featured")
   - [Stress variant](tutorials-perpendicular-flap-stress.html): Exchanging stresses instead of forces, coupling OpenFOAM and G+Smo.
+  - [3D variant](tutorials-perpendicular-flap-3d.html): A 3D flap inside the 3D flow domain, coupling OpenFOAM and OpenRadioss.
 - [Resonant circuit](tutorials-resonant-circuit.html): The basic LC circuit, with MATLAB, Python, and Julia based solvers.
 - [Turek-Hron FSI3](tutorials-turek-hron-fsi3.html): The well-known fluid-structure interaction benchmark, with OpenFOAM and deal.II. Nutils participants are also available.
 - [Two-scale heat conduction](tutorials-two-scale-heat-conduction.html): A heat conduction scenario with an underlying micro-structure which is resolved to get the constitutive properties on the macro scale. Coupling DuMux and Nutils based solvers.
