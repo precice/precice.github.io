@@ -1,0 +1,46 @@
+{{- $id := .Ordinal -}}
+{{- $langs := hugo.Data.api.langs -}}
+
+{{- $parts := split (replaceRE `\n *---\n` "\n---\n" .Inner) "\n---\n" -}}
+
+{{- /* Find the code block of each language. */ -}}
+{{- $blocks := dict -}}
+{{- range $lang := $langs -}}
+  {{- range $part := $parts -}}
+    {{- /* Remove indentation from block to prevent the parser thinking that it is a quote */ -}}
+    {{- $trimmed := $part | replaceRE `^(?:[ \t]*\n)+` "" | replaceRE `(?:\n[ \t]*)+$` "" -}}
+    {{- $indent := replaceRE `(?s)^([ \t]*).*$` "$1" $trimmed -}}
+    {{- $code := replaceRE (printf `(?m)^%s` $indent) "" $trimmed -}}
+
+    {{- range $alias := $lang.aliases -}}
+      {{- if hasPrefix $code (printf "```%s\n" $alias) -}}
+        {{- $blocks = merge $blocks (dict $lang.id $code) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if not (isset $blocks "cpp") -}}
+  {{- errorf "%s: a C++ code block is necessary. Position: %s" .Name .Position -}}
+{{- end -}}
+
+{{- $first := (index $langs 0).id -}}
+
+<ul id="apiTabs-{{ $id }}" class="nav nav-tabs">
+{{- range $lang := $langs -}}
+  {{- if isset $blocks $lang.id }}
+    <li class="nav-item"><a class="nav-link{{ if eq $lang.id $first }} active{{ end }}" data-bs-toggle="tab" role="tab" href="#{{ $lang.id }}-{{ $id }}">{{ $lang.label }}</a></li>
+  {{- end -}}
+{{- end }}
+</ul>
+<div class="tab-content">
+{{- range $lang := $langs -}}
+  {{- if isset $blocks $lang.id }}
+<div role="tabpanel" class="tab-pane{{ if eq $lang.id $first }} active{{ end }}" id="{{ $lang.id }}-{{ $id }}">
+
+{{ index $blocks $lang.id | markdownify }}
+
+</div>
+  {{- end -}}
+{{- end }}
+</div>
