@@ -12,7 +12,7 @@
         var tocNav = document.getElementById("toc");
         var list = document.getElementById("toc-dynamic-list");
         if (!tocNav || !list) return;
-        var headings = document.querySelectorAll(".post-content h2, .post-content h3");
+        var headings = document.querySelectorAll(".post-content h2:not([data-toc-skip]), .post-content h3:not([data-toc-skip])");
         if (!headings.length) return;
         var currentH2Li = null;
         var currentSubUl = null;
