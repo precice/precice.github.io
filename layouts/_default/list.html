@@ -1,8 +1,9 @@
 {{ define "main" }}
+{{ $pageTitle := or .Title (path.Base .RelPermalink | humanize | title) }}
 {{ if eq (site.Params.output | default "web") "pdf" }}
 <section class="post-content">
   <header class="post-header">
-    <h1 class="post-title-main" id="{{ .RelPermalink | replaceRE "[^A-Za-z0-9_-]" "" }}">{{ .Title }}</h1>
+    <h1 class="post-title-main" id="{{ .RelPermalink | replaceRE "[^A-Za-z0-9_-]" "" }}">{{ $pageTitle }}</h1>
   </header>
 
   {{ with .Params.summary }}
@@ -12,11 +13,29 @@
   {{ partial "toc.html" . }}
 
   {{ partial "compat_content.html" . }}
+
+  {{ $subpages := .Pages }}
+  {{ if $subpages }}
+    <section class="section-index mt-5 pt-3 border-top">
+      <h2 class="h4 mb-3 no-anchor" data-toc-skip>This section contains:</h2>
+      <ul class="list-unstyled">
+        {{ range $subpages }}
+          {{ $itemTitle := or .Title (path.Base .RelPermalink | humanize | title) }}
+          <li class="mb-2">
+            <a href="{{ .RelPermalink }}" class="fw-semibold">{{ $itemTitle }}</a>
+            {{ with .Params.summary }}
+              <div class="text-muted small">{{ . | markdownify }}</div>
+            {{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
 </section>
 {{ else }}
 <section class="post-content">
   <header class="post-header">
-    <h1 class="post-title-main">{{ .Title }}</h1>
+    <h1 class="post-title-main">{{ $pageTitle }}</h1>
   </header>
 
   {{ with .Params.summary }}
@@ -33,6 +52,24 @@
   </div>
 
   {{ partial "compat_content.html" . }}
+
+  {{ $subpages := .Pages }}
+  {{ if $subpages }}
+    <section class="section-index mt-5 pt-3 border-top">
+      <h2 class="h4 mb-3 no-anchor" data-toc-skip>This section contains:</h2>
+      <ul class="list-unstyled">
+        {{ range $subpages }}
+          {{ $itemTitle := or .Title (path.Base .RelPermalink | humanize | title) }}
+          <li class="mb-2">
+            <a href="{{ .RelPermalink }}" class="fw-semibold">{{ $itemTitle }}</a>
+            {{ with .Params.summary }}
+              <div class="text-muted small">{{ . | markdownify }}</div>
+            {{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
 
   {{ with .Params.tags }}
     <div class="tags mt-4">
