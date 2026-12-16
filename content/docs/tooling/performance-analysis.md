@@ -324,6 +324,9 @@ The output differs for serial and parallel participants.
 
 The output for serial solvers contains a table displaying the name of the event, followed by the sum, count, mean, min, and max runtime.
 
+If the database file does not have the default name `profiling.db`, it can be explicitly provided by running `precice-cli profiling analyze NAME FILE-NAME`.
+`FILE-NAME` is the custom database file name.
+
 <div style="display:contents;overflow-x:auto" markdown="1">
 
 ```console
