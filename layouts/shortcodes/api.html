@@ -20,11 +20,12 @@
   {{- end -}}
 {{- end -}}
 
-{{- if not (isset $blocks "cpp") -}}
-  {{- errorf "%s: a C++ code block is necessary. Position: %s" .Name .Position -}}
+{{- $first := (index $langs 0).id -}}
+
+{{- if not (isset $blocks $first) -}}
+  {{- warnf "%s: The code block for the default language %q is missing. Position: %s" .Name $first .Position -}}
 {{- end -}}
 
-{{- $first := (index $langs 0).id -}}
 
 <ul id="apiTabs-{{ $id }}" class="nav nav-tabs">
 {{- range $lang := $langs -}}

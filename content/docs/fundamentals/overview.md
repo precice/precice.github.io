@@ -23,7 +23,7 @@ preCICE is free/open-source software, using the [GNU LGPL3 license](https://www.
 
 ![Big-picture overview of preCICE](/material/overview/precice-overview.png)
 
-Writing about preCICE? [Get this image and more material](https://github.com/precice/precice.github.io/tree/master/material).
+Writing about preCICE? [Get this image and more material](https://github.com/precice/precice.github.io/tree/master/static/material).
 
 ## Where to find what
 
