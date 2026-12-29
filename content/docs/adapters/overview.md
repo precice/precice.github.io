@@ -56,6 +56,7 @@ Wherever meaningful (license, maturity of the project, no other home), we host t
 | [OpenRadioss](https://openradioss.org/) | [UniBw Munich](https://www.unibw.de/mechanik-und-statik-en/baustatik/engineering-informatics-laboratory-1/dr-ing-georgios-michaloudis) | [code](https://github.com/OpenRadioss/OpenRadioss/tree/main/engine/source/coupling), [examples](https://github.com/elisa-santoro/openradioss-cases), [thesis](https://webthesis.biblio.polito.it/40822/) | Structure part in FSI | |
 | [Palabos](https://palabos.unige.ch/) | [University of Stuttgart](https://www.ipvs.uni-stuttgart.de/institute/team/Davis/) | [code](https://github.com/KyleDavisSA/palabos) | Fluid-Structure interaction (Experimental) | |
 | [SPARTA](https://sparta.github.io/) | [Cao Ziqu](https://www.researchgate.net/profile/Ziqu-Cao-2?ev=hdr_xprf) | [code](https://gitcode.com/Z_Cao/sparta-precice-adapter) | DSMC part in DSMC-FEM |  |
+| [WRF](https://www.mmm.ucar.edu/models/wrf) | [Sun Yat-sen University](https://doi.org/10.1063/5.0314201) | [related publication](https://doi.org/10.1063/5.0314201) | Wind flow | |
 
 ## Legacy adapters
 
