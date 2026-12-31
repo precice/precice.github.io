@@ -71,3 +71,22 @@ document.addEventListener('click', function (event) {
     item.classList.toggle('d-none', !matches);
   });
 });
+
+document.addEventListener('shown.bs.tab', function (event) {
+  var tab = event.target;
+  var href = tab.getAttribute('href') || '';
+  var language = href.match(/^#([a-zA-Z0-9_]+)-/);
+  if (!language) return;
+
+  var selectedLanguage = language[1];
+
+  document.querySelectorAll('a.nav-link[data-bs-toggle="tab"]').forEach(function (matchingTab) {
+    var matchingHref = matchingTab.getAttribute('href') || '';
+    if (matchingHref.startsWith('#' + selectedLanguage + '-') &&
+      matchingTab !== tab &&
+      !matchingTab.classList.contains('active')
+    ) {
+      bootstrap.Tab.getOrCreateInstance(matchingTab).show();
+    }
+  });
+});
